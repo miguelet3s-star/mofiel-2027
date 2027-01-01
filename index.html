@@ -4,6 +4,6 @@
 <script>(async()=>{const q=s=>document.querySelector(s),di=t=>{clearInterval(m);q('p').textContent=t},m=setInterval(()=>document.body.classList.toggle('dos'),140);
 try{const h=location.hash.slice(1);if(!/^[\w-]{22}$/.test(h))return di('A este enlace le falta un pedazo. Abrilo desde el mensaje de Miguel.');
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
-const r=await fetch('datos.bin',{cache:'no-cache'});if(!r.ok)throw 0;const T=6149102,l=r.body.getReader(),z=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;z.push(value);n+=value.length;q('i b').style.width=Math.min(100,n/T*100)+'%'}
+const r=await fetch('datos.bin',{cache:'no-cache'});if(!r.ok)throw 0;const T=6152602,l=r.body.getReader(),z=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;z.push(value);n+=value.length;q('i b').style.width=Math.min(100,n/T*100)+'%'}
 const d=new Uint8Array(await new Blob(z).arrayBuffer());let x;try{x=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))}catch(e){return di('Este enlace no está completo. Abrilo desde el mensaje de Miguel.')}
 const t=new TextDecoder().decode(x);document.body.classList.add('ya');await new Promise(r=>setTimeout(r,220));clearInterval(m);document.open();document.write(t);document.close()}catch(e){di('No cargó. Revisá la conexión y volvé a abrir el enlace.')}})()</script></body></html>
